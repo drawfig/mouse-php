@@ -6,7 +6,7 @@ class Replay_Check {
     private $SQLITE;
     private $LOG;
 
-    private $WINDOW = 300;
+    private $WINDOW = 300 * 1000;
 
     public function __construct($db, $sqlite) {
         $this->DB = $db;
@@ -15,10 +15,14 @@ class Replay_Check {
     }
 
     public function run($route_data, $request_data, $vars) {
+        if($route_data["type"] == "GET") {
+            return true;
+        }
+
         $current_time = (int) round(microtime(true) * 1000);
         $timestamp = (int) $request_data["timestamp"];
 
-        if($current_time < ($timestamp - $this->WINDOW) || $current_time > ($timestamp + $this->WINDOW)) {
+        if($current_time < ($timestamp - $this->WINDOW) || $timestamp > ($current_time + $this->WINDOW)) {
             return ["status" => false, "data" => ["error" => 403, "message" => "Replay detected"]];
         }
 

@@ -109,7 +109,14 @@ class Mouse_Core {
     private function cors() {
         $black_list = new \utils\Black_List();
 
-        $front_end_address = $this->FRONT_END_PROTOCOL . "://" . $this->FRONT_END_ADDRESS . ":" . $this->FRONT_END_PORT;
+        if($this->FRONT_END_PORT === "") {
+            $port = $this->FRONT_END_PORT;
+        }
+        else {
+            $port = ":" . $this->FRONT_END_PORT;
+        }
+
+        $front_end_address = $this->FRONT_END_PROTOCOL . "://" . $this->FRONT_END_ADDRESS . $port;
         ob_start();
         // Allow from any origin
         if (isset($_SERVER['HTTP_ORIGIN']) && $_SERVER['HTTP_ORIGIN'] == $front_end_address) {
