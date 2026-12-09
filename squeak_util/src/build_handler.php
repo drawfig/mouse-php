@@ -313,6 +313,7 @@ class build_handler extends mouse_hole {
                 return "true";
             case "SECRET":
             case "WEBSOCKET_KEY":
+            case "PEPPER":
                 return $this->gen_random_str(32);
             case "DB_HOST":
                 return "localhost";

@@ -2,7 +2,7 @@
    <img src="/public_html/resources/images/mouse-php-logo-cropped.png" alt="mouse-php Logo" width="450" >
 </p>
 
-`mouse-php` is a lightweight, zero-dependency PHP framework designed to deliver an exceptional developer experience without the overhead of magic obfuscation. It strikes the perfect balance between robust tooling and architectural transparency, allowing you to build web applications and APIs quickly while maintaining full visibility into your code structure.
+`mouse-php` is a lightweight, minimal-dependency PHP framework designed to deliver an exceptional developer experience without the overhead of magic obfuscation. It strikes the perfect balance between robust tooling and architectural transparency, allowing you to build web applications and APIs quickly while maintaining full visibility into your code structure.
 
 ---
 
@@ -17,7 +17,7 @@ A standout feature of the `mouse-php` ecosystem is its integrated development se
 ****
 
 ### Want to learn more about `mouse-php`?
-Visit our [official documentation](https://github.com/drawfig/mouse-php/wiki) for a comprehensive guide and detailed explanations.
+Visit our [official documentation](https://mouse-php.org/docs/overview) for a comprehensive guide and detailed explanations.
 
 ## Quick Example Code
 
@@ -42,7 +42,7 @@ class Api_Routes {
 }
 ```
 
-If you'd like a more indepth look at how to write your first endpoint from top to bottom, check out the [Your First API Endpoint](https://github.com/drawfig/mouse-php/wiki/Your-First-API-Endpoint) section of the docs.
+If you'd like a more indepth look at how to write your first endpoint from top to bottom, check out the [Your First API Endpoint](https://mouse-php.org/docs/your-first-api-endpoint) section of the docs.
 
 ****
 
@@ -167,7 +167,8 @@ You should now be able to see the default welcome page, if so Congratulations! Y
 mouse-php is an open-source project, and we welcome contributions from the community! If you'd like to get involved, here are a few ways you can help:
 
 * Report bugs and suggest features using the [issue tracker](https://github.com/drawfig/mouse-php/issues).
-* Contribute code and documentation by forking the repository and submitting a pull request.
+* Contribute code and documentation by forking the repository and submitting a pull request Check out the [contribution guide](https://mouse-php.org/contributing) here! .
+* Check out the official site at [mouse-php.org](https://mouse-php.org).
 * Join the conversation on the [Discord server](https://discord.gg/zvacxjNCU6).
 
 Your contributions are greatly appreciated and help make mouse-php better for everyone.
