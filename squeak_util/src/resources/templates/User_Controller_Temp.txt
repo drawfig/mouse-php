@@ -45,7 +45,7 @@ class User_Controller {
             $pass_chk = $this->pass_hash_chk($user_data["hash"], $data["password"], $user_data["salt"]);
         }
         else {
-            $this->RESP->send(["response" => "User not found."], "Generic", $this->REQUEST_DATA['request_tag'], false, false);
+            $this->RESP->send(["response" => "Invalid username or password."], "Generic", $this->REQUEST_DATA['request_tag'], false, false);
         }
 
         if($pass_chk) {
@@ -63,13 +63,25 @@ class User_Controller {
     }
 
     private function send_response_with_kli($token) {
-        $cookie_options = [
-            "expires" => time() + (86400 * 30),
-            "path" => "/",
-            "secure" => false,
-            "httponly" => true,
-            "samesite" => "Lax"
-        ];
+        if($this->REQUEST_DATA['secure_site']) {
+            $cookie_options = [
+                        "expires" => time() + (86400 * 30),
+                        "path" => "/",
+                        "secure" => true,
+                        "httponly" => true,
+                        "samesite" => "none"
+            ];
+        }
+        else {
+            $cookie_options = [
+                        "expires" => time() + (86400 * 30),
+                        "path" => "/",
+                        "secure" => false,
+                        "httponly" => true,
+                        "samesite" => "Lax"
+            ];
+        }
+
         setcookie("kli", $token, $cookie_options);
         header('Content-Type: application/json; charset=utf-8');
     }
@@ -149,13 +161,25 @@ class User_Controller {
         $model->clear_session($user_id, $this->DB);
         $model->clear_kli($user_id, $this->DB);
 
-        $options = [
-            'expires'  => time() - 3600,
-            'path'     => '/',
-            'httponly' => true,
-            'secure'   => true,
-            'samesite' => 'Lax'
-        ];
+        if($this->REQUEST_DATA['secure_site']) {
+            $cookie_options = [
+                "expires" => time() - 3600,
+                "path" => "/",
+                "secure" => true,
+                "httponly" => true,
+                "samesite" => "none"
+            ];
+        }
+        else {
+            $cookie_options = [
+                "expires" => time() - 3600,
+                "path" => "/",
+                "secure" => false,
+                "httponly" => true,
+                "samesite" => "Lax"
+            ];
+        }
+
 
         setcookie("kli", "", $options);
         header('Content-Type: application/json');
