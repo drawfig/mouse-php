@@ -332,6 +332,7 @@ class Mouse_Core {
         $controller_name = "controllers\\{$routing_data["class"]}";
         $request_data["vars"] = $vars;
         $request_data["server_secret"] = $this->SECRET;
+        $request_data["secure_site"] = $this->FRONT_END_PROTOCOL === "https";
         $controller = new $controller_name($this->DB, $this->SQLITE, $request_data);
         $method = $routing_data["method"];
         $controller->$method();
